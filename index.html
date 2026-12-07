@@ -932,8 +932,8 @@ textarea{resize:vertical;min-height:96px;line-height:1.65}
 // ══════════════════════════════════════════════════════════
 
 // 앱 버전 — 업데이트할 때마다 이 두 값을 변경하세요 (화면에 자동 표시됨)
-const APP_VERSION = 'V6.2';
-const APP_UPDATED = '2026-11-07';
+const APP_VERSION = 'V6.3';
+const APP_UPDATED = '2026-12-07';
 
 // 버전 표시 (접근코드 화면 하단 + 앱 헤더)
 (function showVersion(){
@@ -1876,6 +1876,17 @@ async function submitForm(){
         }
       };
       doneSection.insertBefore(shareBtn,doneSection.querySelector('.btn-new'));
+
+      // 이미지 저장 버튼 (공유와 별개로 원본 JPG를 폰에 저장 — 카톡 압축 시 원본 확인용)
+      const saveBtn=document.createElement('button');
+      saveBtn.id='kakaoDownBtn';
+      saveBtn.innerHTML='🖼 이미지 저장 (원본 보관)';
+      saveBtn.style.cssText=`background:#2aab8e;border:none;border-radius:13px;padding:14px 36px;font-family:'Noto Sans KR',sans-serif;font-size:14px;font-weight:700;cursor:pointer;color:#fff;margin-bottom:12px;width:100%;max-width:300px;`;
+      saveBtn.onclick=()=>{
+        downloadBlob(blob,fileName);
+        toast('📥 원본 이미지가 저장됐습니다','ok');
+      };
+      doneSection.insertBefore(saveBtn,doneSection.querySelector('.btn-new'));
 
     }else{
       // 다운로드 후 갤러리에서 공유 안내
